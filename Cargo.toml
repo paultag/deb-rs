@@ -7,6 +7,11 @@ license = "MIT"
 homepage = "https://github.com/paultag/deb-rs"
 description = "Utilities for working with files and formats commonly found when working with Debian's project tooling, or infrastructure."
 
+[lints.cargo]
+# currently the use of `tokio` is breaking builds because it's required
+# if another feature is enabled, but also can be enabled in its own right.
+unused_dependencies = "allow"
+
 [package.metadata.docs.rs]
 all-features = true
 rustdoc-args = ["--cfg", "docsrs"]
