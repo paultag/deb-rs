@@ -119,15 +119,10 @@ impl Architecture {
             left == right
         }
 
-        if !compare(&self.abi, &other.abi)
+        !(!compare(&self.abi, &other.abi)
             || !compare(&self.libc, &other.libc)
             || !compare(&self.os, &other.os)
-            || !compare(&self.cpu, &other.cpu)
-        {
-            return false;
-        }
-
-        true
+            || !compare(&self.cpu, &other.cpu))
     }
 
     /// Parse a special "wildcard" arch string, an arch string which has
